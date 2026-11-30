@@ -153,3 +153,13 @@ O que vale guardar, mais que as correções: a `development` não tinha o códig
 (62 commits só no servidor, 51 de 80 pastas diferentes); o critério de aceite está na coluna
 "Resultado esperado" do checklist, não na descrição do erro; corrigir e mergear não tira o achado da
 fila do painel; e medir no Excel e no Word reais (`win32com`) achou defeito que o teste não pegava.
+
+## [2026-11-30] ingest | Rodada 4 de QA: consolidação em 2 PRs, deploy e painel verde
+Rodada 4 corrigida, reconciliada com produção e no ar na us02 (cbbfd976). Consolidado num PR por
+repo: #134 (gpautomacoes, development→main) e #23 (gpbrain, develop→main, fecha 220 alertas +
+3 fixes de segurança). 80 achados "Resolvi". Checks do GitHub destravados: origem-do-pr passou a
+rodar no runner self-hosted (ubuntu-latest hospedado trava na cobrança da org); commits de
+merge/header-longo já no ar entraram no commitlint.legado.json. Sobra o revisar/Análise (cobrança,
+Wendel, não Required). Merge para main exige code owner (Caio/jeandeson). Guia de reteste do Caio no
+vault QA-Automaçoes (rodada-qa-30-11). Levantamento painel×git e pendências por pessoa em
+loop-painel-qa/rodada-4.
