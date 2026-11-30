@@ -50,5 +50,16 @@ Cada automação cai num grupo, e é por ele que o painel decide de quem é a bo
 - **apto com ressalvas** — pode usar, o dev conserta o que sobrou;
 - **resolvido** — o dev marcou e o Caio ainda não reteste.
 
+## O que conta como trabalho do dev (medido em 30/11/2026)
+
+- A sincronização de PRs **não tem rota na API** (`/openapi.json` só expõe `/api/nti/sincronizar`,
+  que é a planilha do NTI). Em 30/11 às 09:50 o painel ainda estava em
+  `prs_sincronizados_em = 2026-11-27T16:49`: 8 merges do dia não apareciam, e PRs já mergeados
+  (#152, #153, #154, #159) seguiam listados como abertos.
+- Portanto o único sinal que o dev controla é o **"Resolvi"** (`/api/dev/resolvido`). Merge sem
+  Resolvi não muda grupo nem contagem até o Caio sincronizar ou retestar.
+- O grupo "com os desenvolvedores" da tela é `qa.grupo == "dev"`; o "apto com ressalvas" é `ok`.
+  O `baixar.py` da skill `painel-qa` traz os dois juntos (por isso 34 automações lá × 13 na tela).
+
 Related: [painel-qa-marcar-resolvido](painel-qa-marcar-resolvido.md),
 [rodada-qa-automacoes](rodada-qa-automacoes.md)
