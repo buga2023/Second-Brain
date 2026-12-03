@@ -146,14 +146,12 @@ Na mesma data, no `gpautomacoes`, mergearam os PRs **#206** (ZWCAD), **#213** (1
 ## Pendências
 
 - **A frente `documentos` ficou fora do plano**, com 29 achados, incluindo o **único
-  BLOQUEANTE**, que é de controle de acesso na API do Painel de Documentos. Há também achados
-  de integridade: emissão concorrente sem trava, reimportação de LD que duplica, numerador
-  manual que colide, e auditoria apagada junto com o projeto. O detalhe de cada um fica na
-  máquina (`qa-01-12/gpbrain/PAINEL-SEGURANCA.md`), não aqui: este vault é repo público e os
-  achados de acesso seguem abertos.
-- **As 28 sugestões de segurança** não foram aplicadas, por decisão: mexer em gate de admin e
-  em filtro por contrato em produção pede janela. Uma rota de escalada de privilégio foi
-  corrigida. A lista priorizada do que falta fica na máquina, pelo mesmo motivo.
+  BLOQUEANTE**. São achados de controle de acesso e de integridade de dados, e **nenhum deles é
+  descrito aqui**: seguem abertos e este vault é repo público. A lista fica na máquina, em
+  `qa-01-12/gpbrain/PAINEL-SEGURANCA.md`.
+- **As 28 sugestões de segurança** não foram aplicadas, por decisão: mexer em segurança de
+  produção pede janela. Uma delas foi corrigida. **Quais são, não fica aqui**, pelo mesmo motivo
+  do item acima; a lista priorizada está na máquina.
 - A `main` do GP Brain só recebe a rodada quando o PR de release passar — ele exige aprovação
   de code owner.
 - Marcar os achados como "Resolvi" no painel, sem o que o retestador não é chamado. Ver

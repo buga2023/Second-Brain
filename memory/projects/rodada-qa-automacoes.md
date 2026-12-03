@@ -86,6 +86,43 @@ Os mesmos erros aparecem em automação atrás de automação, e vale conferir t
 | README × código | a documentação descreve regra que o código não segue |
 | Sai calado | nenhum dos anteriores avisa |
 
+### 6. "Confirmado" no painel pode querer dizer "ainda acontece", não "ainda está no código"
+
+Aprendido na SOL-050 (FD de Processo de Tanque e Vasos) em 03/12/2026. O painel trazia 19 achados
+de tanque e 16 de vaso com triagem `confirmado`, e eu li isso como "aberto no código". Não é: cada
+achado registrava, na própria prova, que **o Portal roda um commit anterior ao PR que corrigiu**.
+"Confirmado" ali quer dizer **ainda acontece para o usuário**. É a lição 1 desta nota vista do outro
+lado: antes, o risco era corrigir onde a produção já tinha passado na frente; aqui, o risco é
+recorrigir o que já está corrigido e nunca foi implantado.
+
+**Como separar:** `git merge-base --is-ancestor <commit-da-prova> gp/development`. Ancestral
+significa que a `development` já contém, e o achado só espera deploy.
+
+### 7. O critério de aceite às vezes já aceita o aviso
+
+Mesma rodada. Pelo título, três achados pareciam pedir funcionalidade nova; a coluna "Resultado
+esperado (corrigido)" pedia muito menos:
+
+| Título do achado | Resultado esperado |
+|---|---|
+| "FD de vaso só aceita um bocal e a tela não avisa" | "Uma linha por bocal **ou aviso**" |
+| "desenho esquemático é obrigatório, mas não há como colocar a figura" | "Dá para anexar **ou a tela orienta**" |
+| "Bocais, aberturas e acessórios não saem no Word, nem em branco" | "Tabelas preenchidas **ou em branco**" |
+
+Os dois primeiros fecharam com uma linha de aviso na conferência. Ler só o título teria virado
+estimativa de dias de trabalho onde havia horas. É a lição 2 desta nota, e ela se paga toda vez.
+
+### 8. Artefato gerado se regera, e a regeração se prova antes
+
+`app/dados.js` é gerado por `ferramentas/montar_dados.py` a partir dos JSON da leitura das FDs
+reais. Editar o gerado à mão perde na próxima regeração. O passo que não é óbvio vem **antes**:
+regerar sem mudar nada e conferir que o arquivo sai **idêntico** ao commitado. Só então a diferença
+que aparecer depois é a sua mudança, e não a de outra pessoa que editou o gerado à mão.
+
+Depois, conferir a diferença pela **estrutura**, não pelo texto: o `dados.js` é uma linha só de
+JSON, então `git diff` diz "1 linha mudou" para qualquer coisa. Comparar os dois lados parseados
+mostrou que mudaram exatamente 4 campos de 1 tipo, e nada mais.
+
 ## Disciplina de teste que pegou defeito de verdade
 
 - **Injeção obrigatória:** reverter o fonte e conferir que o teste novo **falha**. Pegou vários
@@ -102,12 +139,20 @@ Os mesmos erros aparecem em automação atrás de automação, e vale conferir t
 
 ## Pendências
 
-- **Fila de PR fechada em 03/12/2026:** o `gpautomacoes` ficou com zero PR aberto depois dos
-  merges de #206 (ZWCAD), #213 (13 automações) e #214 (FD de Equipamento Elétrico). Falta o
+- **O deploy é o gargalo, não o código.** A fila de PR do `gpautomacoes` fechou em 03/12/2026
+  (#206 ZWCAD, #213 13 automações, #214 FD de Equipamento Elétrico), e no mesmo dia abriu o #225
+  (SOL-050, FD de Processo de Tanque e Vasos). O Portal segue rodando `8ca2830`, anterior ao PR
+  #218: **toda a rodada de correção está no repositório e nenhuma chegou ao usuário.** Falta o
   deploy por `REF=development` no kit `/srv/gp/kit/22-deploy-automacoes.sh` (tem rollback), e
   antes dele a reconciliação com o que a produção roda (lição 1 desta nota).
 - Achados em aberto no painel, medido em 03/12/2026: **340** no total das 85 automações, com
   236 em reteste. O número por automação sai em `/api/automacao/<chave>`.
+- **SOL-050 (FD de Processo), o que sobrou e por quê:** Tanque E01 e metade do E02 esperam o
+  formulário em branco da N-1541 (não está em `modelos/`; as tabelas de bocais e acessórios vêm
+  junto com ele). Tanque E10 espera uma FD real de tanque horizontal. Tanque Q01 (template fora da
+  moldura no Word) exige medir com Word COM, e não medi. Vasos E16 é decisão de engenharia da
+  Processo: qual formulário serve a um vaso de separação e a um pulmão. Tanque E12 entrou, mas muda
+  o que a disciplina é obrigada a preencher — confirmar com a Manuela.
 - Material que falta nesta máquina: os 5 unifilares reais da Lista de Cabos e o formulário do
   resistor de aterramento. Sem eles, alguns achados não têm como ser medidos.
 - Decisões de pessoa: Orlando (revisão na capa da LI; MATCODE × SPREF), Simone (revisão em

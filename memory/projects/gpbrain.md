@@ -61,8 +61,8 @@ do Qdrant embarcado quando duas instâncias sobem no mesmo processo
 
 ## Perguntas abertas
 
-- As 28 sugestões de segurança da QA de 01/12 seguem sem aplicar, por decisão: mexer em gate
-  de admin e filtro por contrato em produção precisa de janela. A lista priorizada fica na
+- As 28 sugestões de segurança da QA de 01/12 seguem sem aplicar, por decisão: mexer em
+  segurança de produção pede janela. **O que são, não fica aqui** — a lista priorizada está na
   máquina, porque este vault é repo público e os achados seguem abertos. Ver
   [rodada-qa-gpbrain-01-12](rodada-qa-gpbrain-01-12.md).
 - O flag `escopo_global` continua sem decisão.
