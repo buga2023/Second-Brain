@@ -15,27 +15,35 @@ era o comportamento de um agente que responde sobre norma e acervo técnico.
 
 ## O que a QA mediu
 
-Cinco execuções sobre o commit `ab26fe26`, todas de 01/12. Medido na API do painel em 03/12:
+**São 7 QAs, não 5, todas de 01/12 sobre o commit `ab26fe26`.** Os números abaixo são os da base
+de conhecimento de QA (`GpDevLab/base-conhecimento-qa`, repo **privado**), gerada pelo painel em
+03/12 — e é ela a fonte, não a minha contagem pela API:
 
 | | |
 |---|---|
-| Achados brutos | 125 |
-| Achados únicos (por frente + código) | **100** |
-| — BLOQUEANTE | 1 |
-| — ERRO | 64 |
-| — AVISO | 35 |
-| Sugestões | 127 |
+| QAs | 5 validadas, 2 aguardando validação |
+| Problemas | **180**, dos quais 125 validados |
+| — dos 125: BLOQUEANTE | 1 |
+| — dos 125: ERRO | 78 |
+| — dos 125: AVISO | 46 |
+| Sugestões de melhoria | 135 |
+| Roteiro | 372 casos, 203 testados |
 
-Por frente, em achados únicos: `chat` 50, `documentos` 29, `acervo` 19, `transversal` 2.
+As frentes são cinco: agente conversacional (2 QAs), acervo técnico, Painel de Documentos,
+planejamento (LD) e transversal (2 QAs). **Planejamento e transversal somam 9 bloqueantes**, todos
+de segurança e integridade. O que são fica só na base privada, não aqui.
 
-Os 65 erros e o bloqueante, por dimensão: resposta 19, inconsistência 16, segurança 8,
-output 7, recuperação 7, testes 3, UX 2, saída 2, tokens 1.
-
-> **Um número meu que caiu.** Na primeira leitura eu disse "96 brutos, 71 únicos, 43 erros", e
-> escrevi o plano com esse escopo. Estava errado. A API tinha menos execuções importadas quando
-> medi, e eu não conferi contra a tela. O medido é 100 únicos e 65 erros mais o bloqueante. A
-> diferença inteira é a frente `documentos`, que não aparecia na minha medição e por isso
-> **ficou fora do plano**.
+> **O mesmo número meu caiu duas vezes, pelo mesmo motivo.** Primeiro eu disse "96 brutos, 71
+> únicos, 43 erros"; corrigi para "125 brutos, 100 únicos, 64 erros, 35 avisos, 127 sugestões";
+> o medido é **180 problemas, 125 validados, 78 erros, 46 avisos, 135 sugestões**. Nas duas vezes
+> a causa foi a mesma: **eu contei pela API, que só traz o que já foi importado, e não conferi
+> contra a base gerada.** Pior, a segunda contagem deu `transversal 2` quando a transversal tem
+> duas QAs inteiras com 2 bloqueantes e 14 erros — elas estavam "aguardando validação" e a minha
+> consulta as ignorava.
+>
+> **A regra que fica:** o número de achados do GP Brain se lê em `GPbrain/README.md` da base de
+> conhecimento de QA, não se conta pela API. A API serve para o detalhe de um achado, não para o
+> total.
 
 ## O achado central, e ele é um só
 

@@ -123,6 +123,26 @@ Depois, conferir a diferença pela **estrutura**, não pelo texto: o `dados.js` 
 JSON, então `git diff` diz "1 linha mudou" para qualquer coisa. Comparar os dois lados parseados
 mostrou que mudaram exatamente 4 campos de 1 tipo, e nada mais.
 
+### 9. Não conte achado pela API do painel; leia a base gerada
+
+Contei os abertos com `/api/automacao/<chave>`, pegando `execucoes[0].erros` e filtrando
+`reproduzido != false` e `triagem` fora de (`falso_positivo`, `corrigido`). Deu **186 em 52
+automações**. A página gerada pelo painel, no mesmo dia, diz **241 nas mesmas 52**. Duas causas, e
+as duas invisíveis para quem só olha a API:
+
+- **`execucoes[0]` é a QA mais recente, não a última validada.** QA aguardando validação entra
+  como a primeira da lista e esconde a anterior.
+- **QA parcial herda os abertos da QA anterior** (regra do painel desde 03/12/2026, códigos
+  `H01`, `H02`…): uma QA que cobre só parte da automação não fecha o que não retestou, e esses
+  herdados não contam nos totais da QA nova. No GP Brain foi pior: duas QAs inteiras da frente
+  transversal estavam "aguardando validação", e a minha consulta devolveu `transversal 2` onde há
+  2 bloqueantes e 14 erros.
+
+**A regra:** total de achados sai de `Automações/Erros em aberto.md` e de `GPbrain/README.md` na
+base de conhecimento de QA (repo privado `GpDevLab/base-conhecimento-qa`, clone local na pasta
+`QA - Automaçoes` em Documentos). A API serve para o detalhe de **um** achado — a prova, o
+`arquivo:linha`, o critério de aceite —, não para contar.
+
 ## Disciplina de teste que pegou defeito de verdade
 
 - **Injeção obrigatória:** reverter o fonte e conferir que o teste novo **falha**. Pegou vários
@@ -145,8 +165,10 @@ mostrou que mudaram exatamente 4 campos de 1 tipo, e nada mais.
   #218: **toda a rodada de correção está no repositório e nenhuma chegou ao usuário.** Falta o
   deploy por `REF=development` no kit `/srv/gp/kit/22-deploy-automacoes.sh` (tem rollback), e
   antes dele a reconciliação com o que a produção roda (lição 1 desta nota).
-- Achados em aberto no painel, medido em 03/12/2026: **340** no total das 85 automações, com
-  236 em reteste. O número por automação sai em `/api/automacao/<chave>`.
+- Achados em aberto, na base gerada pelo painel em 03/12/2026: **241 em 52 automações** com QA
+  validada (de 743 problemas distintos em 72 automações: 348 abertos, 383 corrigidos, 10
+  descartados, 2 aguardando reteste). A lista de trabalho é `Automações/Erros em aberto.md` na
+  base de conhecimento de QA. **Não conte pela API** — ver a lição 9.
 - **SOL-050 (FD de Processo), o que sobrou e por quê:** Tanque E01 e metade do E02 esperam o
   formulário em branco da N-1541 (não está em `modelos/`; as tabelas de bocais e acessórios vêm
   junto com ele). Tanque E10 espera uma FD real de tanque horizontal. Tanque Q01 (template fora da
