@@ -102,9 +102,12 @@ Os mesmos erros aparecem em automação atrás de automação, e vale conferir t
 
 ## Pendências
 
-- Aprovar e mergear os 10 PRs abertos; depois o deploy por `REF=development` no kit
-  `/srv/gp/kit/22-deploy-automacoes.sh` (tem rollback).
-- 61 achados em aberto, em cinco automações (SOL-048, 076, 007, 012, 011).
+- **Fila de PR fechada em 03/12/2026:** o `gpautomacoes` ficou com zero PR aberto depois dos
+  merges de #206 (ZWCAD), #213 (13 automações) e #214 (FD de Equipamento Elétrico). Falta o
+  deploy por `REF=development` no kit `/srv/gp/kit/22-deploy-automacoes.sh` (tem rollback), e
+  antes dele a reconciliação com o que a produção roda (lição 1 desta nota).
+- Achados em aberto no painel, medido em 03/12/2026: **340** no total das 85 automações, com
+  236 em reteste. O número por automação sai em `/api/automacao/<chave>`.
 - Material que falta nesta máquina: os 5 unifilares reais da Lista de Cabos e o formulário do
   resistor de aterramento. Sem eles, alguns achados não têm como ser medidos.
 - Decisões de pessoa: Orlando (revisão na capa da LI; MATCODE × SPREF), Simone (revisão em
@@ -113,6 +116,8 @@ Os mesmos erros aparecem em automação atrás de automação, e vale conferir t
 
 Related: [painel-qa-nti](painel-qa-nti.md),
 [painel-qa-marcar-resolvido](painel-qa-marcar-resolvido.md),
+[rodada-qa-gpbrain-01-12](rodada-qa-gpbrain-01-12.md),
+[gpbrain](gpbrain.md),
 [isometrico-e3d-padrao-emissao](isometrico-e3d-padrao-emissao.md),
 [mc-processo-vasos-trocadores-psv](mc-processo-vasos-trocadores-psv.md),
 [mc-linhas-processo](mc-linhas-processo.md),

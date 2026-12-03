@@ -163,3 +163,27 @@ merge/header-longo já no ar entraram no commitlint.legado.json. Sobra o revisar
 Wendel, não Required). Merge para main exige code owner (Caio/jeandeson). Guia de reteste do Caio no
 vault QA-Automaçoes (rodada-qa-30-11). Levantamento painel×git e pendências por pessoa em
 loop-painel-qa/rodada-4.
+
+## [2026-12-03] ingest | QA do GP Brain: 100 achados, consertar a régua primeiro, fila de PR fechada
+Rodada de QA do GP Brain (5 execuções de 01/12 sobre `ab26fe26`) medida e corrigida em parte.
+Medido no painel em 03/12: 125 achados brutos, **100 únicos** (1 BLOQUEANTE, 64 ERRO, 35 AVISO) e
+127 sugestões. Caiu um número meu: eu havia dito 71 únicos e 43 erros, sem conferir contra a tela,
+e a diferença inteira é a frente `documentos`, que por isso ficou fora do plano — e é onde está o
+único BLOQUEANTE, de controle de acesso na API do Painel de Documentos (detalhe fica na máquina,
+em `qa-01-12/gpbrain/PAINEL-SEGURANCA.md`, porque este vault é público e o achado segue aberto).
+O achado central é um só, repetido: o sistema afirma valor que não leu, com Confiança alta, citando
+fonte que não consultou (7 de 17 respostas com "Fonte: N-1710" sem documento lido). Três causas
+confirmadas no código: fundamentação comparando por substring ("10 bar" casava dentro de "110 bar"),
+base de conhecimento curada contada como documento lido, e limiar de busca fraca em 0,015 que fazia
+a escada de reformular/ampliar/desistir nunca rodar.
+A lição que vale: **o avaliador estava quebrado e foi a primeira tarefa, não a última** — dava nota
+10 a resposta errada com fonte certa, contava confiança baixa como recusa correta, e o modo offline
+cobria o harness v1 em vez do v2 de produção. Sem régua que reprove, placar de "melhorou" é vazio.
+Entrou na `develop`: PR #57 (consolida #50–#55) e #56; conferi que as 6 pontas são ancestrais e que
+não há commit de fora. Os commits citam 18 códigos de achado, mas citar não é fechar: nenhum foi
+marcado "Resolvi". No `gpautomacoes` mergearam #206, #213 e #214, zerando a fila daquele repo.
+Duas armadilhas novas registradas em [gpbrain](memory/projects/gpbrain.md): o check `origem-do-pr`
+reprova PR para a `main` que não venha da `develop` (seis PRs vermelhos por rota errada, não por
+código), e o resultado reprovado continua no rollup depois do retarget porque o workflow não roda
+mais. Notas: [gpbrain](memory/projects/gpbrain.md),
+[rodada-qa-gpbrain-01-12](memory/projects/rodada-qa-gpbrain-01-12.md).

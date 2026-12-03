@@ -11,6 +11,10 @@ Projetos com pesquisa própria ficam no wiki ([wiki/projetos](../../wiki/index.m
 
 - [rodada-qa-automacoes](rodada-qa-automacoes.md): como corrigir em bloco os achados da QA do
   Caio; as cinco lições que custaram caro (23–25/11/2026).
+- [gpbrain](gpbrain.md): o agente de memória e planejamento da GP; stack, frentes, fluxo de
+  branch e as armadilhas da suíte local.
+- [rodada-qa-gpbrain-01-12](rodada-qa-gpbrain-01-12.md): 100 achados no GP Brain, o padrão de
+  afirmar número sem ler, e por que consertar o avaliador vem primeiro (01–03/12/2026).
 - [painel-qa-nti](painel-qa-nti.md): o painel que é a fonte da verdade dos achados, sua API e
   o que ele lê do git.
 - [painel-qa-marcar-resolvido](painel-qa-marcar-resolvido.md): corrigir e mergear não tira o
