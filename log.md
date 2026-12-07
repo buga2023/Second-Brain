@@ -187,3 +187,13 @@ reprova PR para a `main` que não venha da `develop` (seis PRs vermelhos por rot
 código), e o resultado reprovado continua no rollup depois do retarget porque o workflow não roda
 mais. Notas: [gpbrain](memory/projects/gpbrain.md),
 [rodada-qa-gpbrain-01-12](memory/projects/rodada-qa-gpbrain-01-12.md).
+
+## [2026-12-07] build | FD de Processo na N-2802 rev. C e nome antigo da Lista de Material N-381
+
+A Ana Dourado avisou que a Petrobras revisou a N-2802 (rev. C, 02/2026). Pelo FRI da norma só a folha de PSV mudou:
+agora é uma PSV por folha em A3, com cenários de alívio e dispositivos. A automação `fd-processo` ganhou o tipo novo
+(formulário tirado da própria norma), o rodapé e os rótulos das outras 6 folhas foram para a rev. C, e a rev. B ficou
+para revisar FD já emitida nela. No ar desde 16:48 (`e246920d`), conferido pela tela de produção. No mesmo deploy o
+cartão `li-tubulacao-e3d` voltou a "Listas de Material N-381 a partir do E3D". Lição: conferir .docx no PDF do Word,
+não do LibreOffice. A Consulta de Materiais do Orlando teve a causa achada (tipo do item e schedule); correção num
+worktree, sem deploy. Notas: [fd-processo](memory/projects/fd-processo.md), [ana-dourado](memory/people/ana-dourado.md).
