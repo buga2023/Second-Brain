@@ -51,5 +51,7 @@ Related: [00-Index](../../00-Index.md)
   (GitHub Actions, crítico ≥ 80, HyperFrames); piloto do patch 26.23 em 17/11.
 - [escala-5x2-24h](escala-5x2-24h.md): estudo de escala 5x2 com revezamento 24h
   para fábrica têxtil (consultoria externa, 17/11).
+- [panorama-abemi](panorama-abemi.md): perguntas ao vivo por QR na apresentação da ABEMI
+  (08/12/2026); Vercel + Turso, 5 min por pergunta, sem duplicada.
 - [isometrico-e3d-padrao-emissao](isometrico-e3d-padrao-emissao.md): DXF do E3D vira DWG no
   padrão de emissão (Fábio Cruz, Tubulação); v0.1.0 sem aceite, 23/11.
