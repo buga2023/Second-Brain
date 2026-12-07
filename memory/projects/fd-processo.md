@@ -24,7 +24,10 @@ dentro da pasta do projeto (Playwright/Chromium para a tela; testes com Word pul
   novo `psv_c`; a PSV antiga (rev. B) fica só para revisar FD já emitida nela. As outras 6 folhas: rodapé rev. C com a
   folha certa e rótulos da norma. Rascunho antigo de PSV abre como rev. B. Formulário tirado da própria norma
   (anexo .docx embutido no PDF da norma).
-- Decisões do construtor para a especialista conferir: valor do campo 10 na linha de cima; folha de notas da PSV em A3;
+- 07/12/2026 17:08, Ana Dourado: folha de notas da PSV em **A4 retrato** (só as folhas da PSV em A3, seção própria);
+  campo 12 (sólidos em suspensão) **sem valor padrão**, depende do fluido. No ar às 17:14 (`7eb10218`).
+- Ainda a confirmar com a Ana: valor do campo 10 na célula ao lado de H2S/OUTROS (a de baixo vazia); rótulos da
+  rev. B = rev. C nas outras folhas. Decisões antigas do construtor, para histórico: valor do campo 10 na linha de cima; folha de notas da PSV em A3;
   rótulos da rev. B = rev. C nas outras folhas (não havia a rev. B da norma na máquina).
 
 ## Lições
