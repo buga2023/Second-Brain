@@ -28,6 +28,8 @@ Projetos com pesquisa própria ficam no wiki ([wiki/projetos](../../wiki/index.m
 - [Esteira NTI](../../wiki/projetos/esteira-nti.md): ciclo de evolução de
   agentes em produção (repo privado `buga2023/esteira-nti`).
 - [mc-linhas-processo](mc-linhas-processo.md): MC de linhas em Word a partir de planilha; base do motor de MC.
+- [gp-insights](gp-insights.md): base de conhecimento dos Indicadores de Produção (pedido #64 da Lara
+  + índice real do Alberto); repo privado `GpDevLab/gp-insights` (07/12/2026).
 - [mc-processo-vasos-trocadores-psv](mc-processo-vasos-trocadores-psv.md): MCs de Vasos, Trocadores e PSV no modelo do contrato (SOL-050/051/054); v1.0 padrão do documento.
 - [revisao-fluxograma-engenharia](revisao-fluxograma-engenharia.md): revisão de
   fluxograma de engenharia no padrão GP (pedido #54, Processo).
