@@ -26,8 +26,9 @@ dentro da pasta do projeto (Playwright/Chromium para a tela; testes com Word pul
   (anexo .docx embutido no PDF da norma).
 - 07/12/2026 17:08, Ana Dourado: folha de notas da PSV em **A4 retrato** (só as folhas da PSV em A3, seção própria);
   campo 12 (sólidos em suspensão) **sem valor padrão**, depende do fluido. No ar às 17:14 (`7eb10218`).
-- Ainda a confirmar com a Ana: valor do campo 10 na célula ao lado de H2S/OUTROS (a de baixo vazia); rótulos da
-  rev. B = rev. C nas outras folhas. Decisões antigas do construtor, para histórico: valor do campo 10 na linha de cima; folha de notas da PSV em A3;
+- 08/12/2026, Ana Dourado: no **campo 10** a concentração vai **dentro** da caixinha de H2S e da de OUTROS (1,00 cm;
+  valor comprido sai com letra menor); só ppm mol/ppm massa leva X; a célula da direita fica vazia. No ar 09:40 (`59dd4d79`).
+- Ainda a confirmar com a Ana: rótulos da rev. B = rev. C nas outras folhas. Decisões antigas do construtor, para histórico: valor do campo 10 na linha de cima; folha de notas da PSV em A3;
   rótulos da rev. B = rev. C nas outras folhas (não havia a rev. B da norma na máquina).
 
 ## Lições
